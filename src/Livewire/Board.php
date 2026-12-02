@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 class Board extends Component
 {
     public HelpdeskBoard $helpdeskBoard;
-    public $groups;
+    protected $groups;
     public bool $showDone = false;
 
     public function mount(HelpdeskBoard $helpdeskBoard)
@@ -269,6 +269,7 @@ class Board extends Component
         }
 
         return view('helpdesk::livewire.board', [
+            'groups' => $this->groups,
             'unreadCount' => $unreadCount,
             'latestSnapshot' => \Platform\Helpdesk\Models\HelpdeskBoardSnapshot::where('helpdesk_board_id', $this->helpdeskBoard->id)
                 ->orderByDesc('taken_on')
